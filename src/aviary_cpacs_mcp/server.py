@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from fastmcp.server import FastMCP
+from fastmcp import FastMCP
 
 from . import tools
 from .aviary import AVIARY_AVAILABLE
