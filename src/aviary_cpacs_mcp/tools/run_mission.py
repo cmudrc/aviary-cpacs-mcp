@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any
+from typing import Any, cast
 
 from ..session_manager import session_manager
 
@@ -24,7 +24,7 @@ def _run_aviary(session: Any, timeout_seconds: int = 300, allow_benchmark_aircra
     ap = dict(session.aircraft_params)
     refusal = benchmark_refusal(ap)
     if refusal is not None and not allow_benchmark_aircraft:
-        return refusal
+        return cast(dict[str, Any], refusal)
 
     logger.info("Creating Aviary problem...")
     try:
